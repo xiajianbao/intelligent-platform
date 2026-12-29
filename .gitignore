@@ -1,0 +1,17 @@
+# Runtime and secrets
+*.cnf
+.env
+*.key
+*.pem
+*.log
+web/alertmanager_notifications.jsonl
+
+# Backups and binaries
+backups/
+*.sql.gz
+*.sql.gz.sha256
+*.tar.gz
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+[Unit]
+Description=Logical backup for shop_core
+After=mysql.service
+Wants=mysql.service
+
+[Service]
+Type=oneshot
+User=mysqlops
+Group=mysqlops
+Environment=HOME=/home/mysqlops
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/bin/bash -c '/bin/bash < /home/mysqlops/mysql-study/scripts/backup_shop_core.sh'

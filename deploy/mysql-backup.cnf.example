@@ -1,0 +1,6 @@
+[client]
+user=backup_user
+password=CHANGE_ME_BACKUP_PASSWORD
+host=127.0.0.1
+port=3306
+protocol=TCP

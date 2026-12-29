@@ -1,0 +1,23 @@
+[Unit]
+Description=Intelligent Platform Web Console
+Documentation=file:///home/mysqlops/mysql-study/README.md
+Wants=network-online.target
+After=network-online.target mysql.service
+After=ropeway-platform-firewall.service
+
+[Service]
+Type=simple
+User=mysqlops
+Group=mysqlops
+WorkingDirectory=/home/mysqlops/mysql-study/web
+Environment=HOME=/home/mysqlops
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -c "import runpy; runpy.run_path('/home/mysqlops/mysql-study/web/server.py', run_name='__main__')"
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+SyslogIdentifier=ropeway-platform
+
+[Install]
+WantedBy=multi-user.target

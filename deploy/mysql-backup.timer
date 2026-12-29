@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily logical backup for shop_core
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+Unit=mysql-backup.service
+
+[Install]
+WantedBy=timers.target

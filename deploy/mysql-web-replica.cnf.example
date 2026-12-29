@@ -1,0 +1,7 @@
+[client]
+user=shop_web
+password=CHANGE_ME_SHOP_WEB_PASSWORD
+host=192.168.197.129
+port=3306
+protocol=TCP
+database=shop_core

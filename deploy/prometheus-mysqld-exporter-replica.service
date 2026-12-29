@@ -1,0 +1,13 @@
+[Unit]
+Description=Prometheus exporter for MySQL replica
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Restart=always
+User=prometheus
+Group=prometheus
+ExecStart=/usr/bin/prometheus-mysqld-exporter --web.listen-address=:9105 --config.my-cnf=/etc/prometheus/mysql-replica.my.cnf --collect.slave_status --collect.global_status
+
+[Install]
+WantedBy=multi-user.target

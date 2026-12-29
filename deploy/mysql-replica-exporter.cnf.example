@@ -1,0 +1,6 @@
+[client]
+user=exporter_replica
+password=CHANGE_ME_EXPORTER_PASSWORD
+host=192.168.197.129
+port=3306
+protocol=TCP

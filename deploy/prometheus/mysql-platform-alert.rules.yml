@@ -1,0 +1,47 @@
+groups:
+  - name: mysql-platform
+    rules:
+      - alert: MySQLServerDown
+        expr: mysql_up{job="mysql"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "MySQL V10 is unavailable"
+          description: "mysqld_exporter cannot connect to MySQL V10."
+
+      - alert: MySQLSlowQueriesBurst
+        expr: increase(mysql_global_status_slow_queries{job="mysql"}[5m]) > 10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "MySQL slow queries increased"
+          description: "More than 10 slow queries were recorded in the last 5 minutes."
+
+      - alert: MySQLReplicaExporterDown
+        expr: up{job="mysql_replica"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "V11 MySQL replica exporter is down"
+          description: "Prometheus cannot scrape the V11 replica exporter on port 9105."
+
+      - alert: MySQLReplicaThreadDown
+        expr: mysql_slave_status_slave_io_running{job="mysql_replica"} == 0 or mysql_slave_status_slave_sql_running{job="mysql_replica"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "MySQL replication thread is not running"
+          description: "V11 replica IO or SQL thread is not running."
+
+      - alert: MySQLReplicaLagHigh
+        expr: mysql_slave_status_seconds_behind_master{job="mysql_replica"} > 30
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "MySQL replication delay exceeds 30 seconds"
+          description: "V11 replica is more than 30 seconds behind V10."

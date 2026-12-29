@@ -1,0 +1,12 @@
+route:
+  receiver: 'platform-webhook'
+  group_by: ['alertname', 'severity', 'job']
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 2h
+
+receivers:
+  - name: 'platform-webhook'
+    webhook_configs:
+      - url: 'http://127.0.0.1:8088/api/alertmanager-webhook'
+        send_resolved: true
