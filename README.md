@@ -2,7 +2,7 @@
 
 一套面向 MySQL 8.0 运维实战的企业化学习项目，包含业务数据库、GTID 主从复制、半同步复制、延迟复制、监控告警、逻辑备份与恢复、MySQL Router 读写分离、Web 管理后台和性能优化练习。
 
-> 适用环境：银河麒麟 V10 SP1、MySQL 8.0.x、两台虚拟机（V10 主库、V11 从库）。三节点 MGR/InnoDB Cluster 不在当前阶段范围内。
+> 适用环境：银河麒麟 V10 SP1、MySQL 8.0.x、两台虚拟机（V10 主库、V11 从库）。三节点 MGR/InnoDB Cluster 为可选扩展，需要第三台虚拟机，详见 [docs/MGR.md](docs/MGR.md)。
 >
 > 仓库中所有密码都是占位符。部署前请替换为自己的强密码，不要把真实密码、`.cnf` 文件或备份文件提交到 GitHub。
 
@@ -83,6 +83,7 @@ deploy/                     systemd、防火墙、备份和监控配置模板
 web/                        Web 控制台（Python 标准库 + 本地 CSS/JS）
 docs/DEPLOY.md              新手完整部署步骤
 docs/RUNBOOK.md             运维和重启验收操作卡
+docs/MGR.md                 三节点 MGR/InnoDB Cluster 扩展指南
 docs/images/                页面示例截图
 prometheus_queries.md       Prometheus 查询示例
 ```
@@ -150,7 +151,7 @@ systemd 服务文件名保留 `ropeway-platform.service` 和 `ropeway-platform-f
 
 ## 两台机器阶段边界
 
-当前项目使用两台虚拟机完成主从、TLS、可选半同步、可选延迟复制、备份恢复和 Web 展示。三节点 MGR/InnoDB Cluster 和真正的高可用自动故障切换暂不展开，等具备第三台节点后再学习。
+基础部署使用 V10、V11 两台虚拟机完成主从、TLS、可选半同步、可选延迟复制、备份恢复和 Web 展示。三节点 MGR/InnoDB Cluster 属于可选扩展，需要 V10、V11、V12 三台虚拟机，详见 [docs/MGR.md](docs/MGR.md)。
 
 ## 用途说明
 
